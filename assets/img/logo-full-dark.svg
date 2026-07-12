@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" role="img" aria-label="VectoNexus">
+    <defs>
+        <marker id="lfd-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 6 5 L 0 8.5 z" fill="#10b981" />
+        </marker>
+    </defs>
+    <g stroke="#10b981" stroke-width="4.5" stroke-linecap="round">
+        <line x1="90" y1="80" x2="90" y2="22" marker-end="url(#lfd-arrow)"/>
+        <line x1="90" y1="80" x2="140" y2="51" marker-end="url(#lfd-arrow)"/>
+        <line x1="90" y1="80" x2="140" y2="109" marker-end="url(#lfd-arrow)"/>
+        <line x1="90" y1="80" x2="90" y2="138" marker-end="url(#lfd-arrow)"/>
+        <line x1="90" y1="80" x2="40" y2="109" marker-end="url(#lfd-arrow)"/>
+        <line x1="90" y1="80" x2="40" y2="51" marker-end="url(#lfd-arrow)"/>
+    </g>
+    <circle cx="90" cy="80" r="13" fill="#0b0f19" stroke="#10b981" stroke-width="4.5" />
+    <text x="185" y="82" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-weight="700" font-size="54" fill="#ffffff" letter-spacing="-1">Vecto<tspan fill="#10b981">Nexus</tspan></text>
+    <text x="190" y="114" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="500" font-size="15.5" fill="#9ca3af" letter-spacing="1">open silicon. open software. on-device ai.</text>
+</svg>

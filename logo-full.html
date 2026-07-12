@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VectoNexus Master Logo</title>
+    <style>
+        body { margin: 0; background: #ffffff; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        svg { width: 620px; height: 160px; }
+    </style>
+</head>
+<body>
+    <svg xmlns="http://w3.org" viewBox="0 0 620 160">
+        <defs>
+            <!-- Symmetrical Marker Profile for Hexagonal Vectors -->
+            <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 6 5 L 0 8.5 z" fill="#10b981" />
+            </marker>
+        </defs>
+
+        <!-- 6 Symmetrical Core Radiating Computational Vectors (Exact 60° Intervals) -->
+        <g stroke="#10b981" stroke-width="4.5" stroke-linecap="round">
+            <line x1="90" y1="80" x2="90" y2="22" marker-end="url(#arrow)"/>    <!-- 0° Line (North) -->
+            <line x1="90" y1="80" x2="140" y2="51" marker-end="url(#arrow)"/>  <!-- 60° Line -->
+            <line x1="90" y1="80" x2="140" y2="109" marker-end="url(#arrow)"/> <!-- 120° Line -->
+            <line x1="90" y1="80" x2="90" y2="138" marker-end="url(#arrow)"/>  <!-- 180° Line (South) -->
+            <line x1="90" y1="80" x2="40" y2="109" marker-end="url(#arrow)"/>  <!-- 240° Line -->
+            <line x1="90" y1="80" x2="40" y2="51" marker-end="url(#arrow)"/>   <!-- 300° Line -->
+        </g>
+
+        <!-- Central Computing Logic Node -->
+        <circle cx="90" cy="80" r="13" fill="#d1fae5" stroke="#10b981" stroke-width="4.5" />
+        
+        <!-- Deep-Tech Corporate Brand Hierarchy -->
+        <text x="185" y="82" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="54" fill="#111827" letter-spacing="-1">Vecto<tspan fill="#10b981">Nexus</tspan></text>
+        <text x="190" y="114" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="16.5" fill="#6b7280" letter-spacing="1.2">open silicon. open software. on-device ai.</text>
+    </svg>
+</body>
+</html>
+

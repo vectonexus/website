@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact — VectoNexus</title>
+<meta name="description" content="Get in touch with VectoNexus — an open-source hardware and software collective. Contribute on GitHub, join a discussion, or reach out directly." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Contact — VectoNexus" />
+<meta property="og:description" content="Get in touch with VectoNexus — an open-source hardware and software collective." />
+<meta property="og:image" content="assets/img/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<style>
+  .field { display:flex; flex-direction:column; gap:8px; }
+  .field label { font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-tertiary); }
+  .field input, .field textarea {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 13px 16px;
+    font-size: 14.5px;
+    color: var(--text-primary);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--text-tertiary); }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--accent-line);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+  .field textarea { resize: vertical; min-height: 140px; }
+  .contact-note { font-size:13px; color:var(--text-tertiary); margin-top:10px; }
+</style>
+</head>
+<body>
+
+<canvas id="vector-field"></canvas>
+<div class="grid-overlay"></div>
+<div class="noise-overlay"></div>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="brand">
+      <img src="assets/img/logo-mark.svg" alt="VectoNexus" class="brand__mark" />
+      <span class="brand__word">Vecto<span>Nexus</span></span>
+    </a>
+    <div class="nav__links">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="manifesto.html" class="nav__link">Manifesto</a>
+      <a href="projects.html" class="nav__link">Projects</a>
+      <a href="contact.html" class="nav__link is-active">Contact</a>
+    </div>
+    <div class="nav__actions">
+      <a href="https://github.com/vectonexus/arm_single_cycle_cpu_core" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55v-2.15c-3.16.69-3.83-1.36-3.83-1.36-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.94.1-.73.4-1.24.72-1.52-2.52-.29-5.17-1.26-5.17-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.5-1.46.11-3.04 0 0 .96-.31 3.14 1.16a10.9 10.9 0 0 1 5.72 0c2.18-1.47 3.14-1.16 3.14-1.16.61 1.58.23 2.75.11 3.04.73.79 1.17 1.8 1.17 3.04 0 4.35-2.66 5.31-5.19 5.59.41.35.77 1.04.77 2.11v3.13c0 .3.2.66.79.55 4.51-1.51 7.77-5.76 7.77-10.78C23.02 5.24 18.27.5 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <div class="nav__toggle" role="button" tabindex="0" aria-label="Toggle menu">
+        <span class="nav__toggle-icon"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="reveal is-visible" style="max-width:680px;">
+      <div class="eyebrow">Contact</div>
+      <h1 class="h-display" style="font-size:clamp(2.4rem,4.6vw,3.8rem);">Let's build the <span class="text-accent">bridge</span>.</h1>
+      <p class="lede" style="margin-top:22px;">Whether it's a bug report, a research collaboration, or a question about the datapath — we read everything.</p>
+    </div>
+  </div>
+</header>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns: 1.1fr 0.9fr; gap:48px; align-items:start;" class="split-grid">
+
+      <form class="card reveal" id="contact-form" style="padding:40px;">
+        <h2 class="h-card" style="font-size:1.4rem; margin-bottom:24px;">Send a message</h2>
+        <div style="display:grid; gap:20px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;" class="form-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Ada Lovelace" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@domain.com" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Collaboration on RISC-V pipelining" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you're building, or what you found..." required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary" style="margin-top:24px; width:100%;">
+          Send Message
+          <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+        <p class="contact-note">Opens your email client with this message pre-filled, addressed to hello@vectonexus.com.</p>
+      </form>
+
+      <div class="reveal" style="display:flex; flex-direction:column; gap:20px;">
+        <div class="card">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55v-2.15c-3.16.69-3.83-1.36-3.83-1.36-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.94.1-.73.4-1.24.72-1.52-2.52-.29-5.17-1.26-5.17-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.5-1.46.11-3.04 0 0 .96-.31 3.14 1.16a10.9 10.9 0 0 1 5.72 0c2.18-1.47 3.14-1.16 3.14-1.16.61 1.58.23 2.75.11 3.04.73.79 1.17 1.8 1.17 3.04 0 4.35-2.66 5.31-5.19 5.59.41.35.77 1.04.77 2.11v3.13c0 .3.2.66.79.55 4.51-1.51 7.77-5.76 7.77-10.78C23.02 5.24 18.27.5 12 .5Z"/></svg>
+          </div>
+          <h3 class="h-card" style="font-size:1.1rem;">Contribute on GitHub</h3>
+          <p class="body-text" style="margin-top:10px; font-size:14.5px;">Open an issue, file a PR, or fork the ARM datapath visualizer to build on top of it.</p>
+          <a href="https://github.com/vectonexus/arm_single_cycle_cpu_core" target="_blank" rel="noopener" class="link-underline" style="margin-top:16px;">
+            arm_single_cycle repo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+          </div>
+          <h3 class="h-card" style="font-size:1.1rem;">Email</h3>
+          <p class="body-text" style="margin-top:10px; font-size:14.5px;">For research collaborations, press, or anything that doesn't fit a GitHub issue.</p>
+          <a href="mailto:hello@vectonexus.com" class="link-underline" style="margin-top:16px;">hello@vectonexus.com</a>
+        </div>
+
+        <div class="card" style="background:linear-gradient(135deg, var(--accent-dim), transparent 70%); border-color:var(--border-accent);">
+          <h3 class="h-card" style="font-size:1.1rem;">Response time</h3>
+          <p class="body-text" style="margin-top:10px; font-size:14.5px;">We're a small research-oriented team — expect a reply within a few days, not minutes. Good engineering takes the time it takes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="brand">
+          <img src="assets/img/logo-mark.svg" class="brand__mark" alt="VectoNexus" />
+          <span class="brand__word">Vecto<span>Nexus</span></span>
+        </a>
+        <p class="footer__desc">An open-source hardware and software ecosystem unifying low-level silicon architectures with high-performance operational stacks.</p>
+      </div>
+      <div>
+        <div class="footer__heading">Navigate</div>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="manifesto.html">Manifesto</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Projects</div>
+        <ul class="footer__links">
+          <li><a href="projects.html#arm-single-cycle">ARM Single-Cycle Datapath</a></li>
+          <li><a href="https://github.com/vectonexus" target="_blank" rel="noopener">All Repositories ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Connect</div>
+        <ul class="footer__links">
+          <li><a href="mailto:hello@vectonexus.com">hello@vectonexus.com</a></li>
+          <li><a href="contact.html">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 VectoNexus. Open silicon. Open software.</span>
+      <div class="footer__social">
+        <a href="https://github.com/vectonexus" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55v-2.15c-3.16.69-3.83-1.36-3.83-1.36-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.94.1-.73.4-1.24.72-1.52-2.52-.29-5.17-1.26-5.17-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.5-1.46.11-3.04 0 0 .96-.31 3.14 1.16a10.9 10.9 0 0 1 5.72 0c2.18-1.47 3.14-1.16 3.14-1.16.61 1.58.23 2.75.11 3.04.73.79 1.17 1.8 1.17 3.04 0 4.35-2.66 5.31-5.19 5.59.41.35.77 1.04.77 2.11v3.13c0 .3.2.66.79.55 4.51-1.51 7.77-5.76 7.77-10.78C23.02 5.24 18.27.5 12 .5Z"/></svg>
+        </a>
+        <a href="mailto:hello@vectonexus.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    var form = document.getElementById("contact-form");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var subject = document.getElementById("subject").value.trim();
+      var message = document.getElementById("message").value.trim();
+      var body = "From: " + name + " (" + email + ")\n\n" + message;
+      var mailto = "mailto:hello@vectonexus.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+      window.location.href = mailto;
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VectoNexus Favicon Asset</title>
+    <style>
+        body { margin: 0; background: transparent; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        svg { width: 200px; height: 200px; }
+    </style>
+</head>
+<body>
+    <svg xmlns="http://w3.org" viewBox="0 0 200 200">
+        <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 6 5 L 0 8.5 z" fill="#10b981" />
+            </marker>
+        </defs>
+
+        <!-- Fully Centered 6-Axis Symmetrical Array (Radius = 66 Units) -->
+        <g stroke="#10b981" stroke-width="5.5" stroke-linecap="round">
+            <line x1="100" y1="100" x2="100" y2="34" marker-end="url(#arrow)"/>    <!-- North -->
+            <line x1="100" y1="100" x2="157" y2="67" marker-end="url(#arrow)"/>   <!-- 60° -->
+            <line x1="100" y1="100" x2="157" y2="133" marker-end="url(#arrow)"/>  <!-- 120° -->
+            <line x1="100" y1="100" x2="100" y2="166" marker-end="url(#arrow)"/>  <!-- South -->
+            <line x1="100" y1="100" x2="43" y2="133" marker-end="url(#arrow)"/>   <!-- 240° -->
+            <line x1="100" y1="100" x2="43" y2="67" marker-end="url(#arrow)"/>    <!-- 300° -->
+        </g>
+        <circle cx="100" cy="100" r="15" fill="#d1fae5" stroke="#10b981" stroke-width="5.5" />
+    </svg>
+</body>
+</html>
+
